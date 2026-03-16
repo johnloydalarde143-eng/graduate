@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>graduate</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#da6a63;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#36393a;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+#yes{
+    background:#e43030;
+    color:white;
+}
+
+#no{
+    background:#ccc;
+}
+
+#message{
+    font-size:24px;
+    color:#c92222;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Maka graduate ka?</h1>
+
+    <button id="yes">No</button>
+    <button id="no">Yes</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+
+let noClicks = 0;
+let yesButton = document.getElementById("yes");
+let noButton = document.getElementById("no");
+let message = document.getElementById("message");
+
+let yesSize = 18;
+
+noButton.addEventListener("click", function(){
+
+    noClicks++;
+
+    // make YES bigger
+    yesSize += 8;
+    yesButton.style.fontSize = yesSize + "px";
+    yesButton.style.padding = (12 + noClicks*3) + "px " + (25 + noClicks*5) + "px";
+
+    // after many clicks make NO run away
+    if(noClicks >= 4){
+        noButton.addEventListener("mouseover", moveNo);
+    }
+
+});
+
+function moveNo(){
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    noButton.style.position = "absolute";
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+
+yesButton.addEventListener("click", function(){
+    document.querySelector(".container").innerHTML =
+    "<h1>Yes oii maka Graduate ka!❤️</h1>";
+});
+
+</script>
+
+</body>
+</html>
